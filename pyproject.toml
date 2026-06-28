@@ -1,0 +1,8 @@
+[project]
+name = "advanced-calculator"
+version = "0.1.0"
+description = "Advanced calculator MCP server served over streamable HTTP"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.2.0",
+]
