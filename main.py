@@ -10,10 +10,11 @@ factorial, modulo, nth_root, exp, gcd, lcm, and trig (sin/cos/tan).
 
 import math
 
-from mcp.server.fastmcp import FastMCP
+from fastmcp import FastMCP
 
-# host/port define where the HTTP server listens. Endpoint => http://host:port/mcp
-mcp = FastMCP("advanced-calculator", host="127.0.0.1", port=8000)
+# FastMCP Cloud discovers this `mcp` object and serves it itself.
+# For LOCAL runs, host/port are passed to mcp.run() at the bottom.
+mcp = FastMCP("advanced-calculator")
 
 
 # --- Basic arithmetic ------------------------------------------------------
@@ -150,5 +151,6 @@ def tan(x: float, degrees: bool = False) -> float:
 
 
 if __name__ == "__main__":
-    # streamable-http => the server stays up and listens on http://127.0.0.1:8000/mcp
-    mcp.run(transport="streamable-http")
+    # Local run only. On FastMCP Cloud this block is NOT executed — the platform
+    # imports the `mcp` object above and serves it with its own HTTP transport.
+    mcp.run(transport="http", host="127.0.0.1", port=8000)
